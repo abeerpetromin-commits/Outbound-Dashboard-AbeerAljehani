@@ -2416,6 +2416,7 @@ body[data-brand="esc"]::before{box-shadow:0 1px 16px 0 rgba(217,83,79,.45)}
 .stbr-mail.sp-compact .stbr-mail-k{font-size:10px;min-width:20px}
 
 .sp-emk{display:inline-block;font-size:11px;font-weight:800;color:var(--text3);background:var(--surface2);border-radius:7px;padding:2px 10px;margin:8px 0 4px}
+
 </style>
 </head>
 <body data-brand="stellantis">
@@ -7164,10 +7165,10 @@ function _stApptCopy(i,field,btn){var s=(window._STAPPT||[])[i];if(!s)return;var
 function _stApptSmsRender(rows){
   var host=document.getElementById('stApptSmsBody'); if(!host)return;
   rows=(rows||[]).filter(function(r){return r.some(function(c){return (c||'').trim()!=='';});});
-  // Branch = column A ; SMS EN = column E (index 4) ; SMS AR = column F (index 5)
+  // Branch = column A ; Appointment SMS EN = column B (index 1) ; Appointment SMS AR = column C (index 2)
   if(rows.length&&/city|branch|الفرع|المدينة/i.test((rows[0][0]||'').trim()))rows=rows.slice(1);
   var norm=rows.map(function(r){
-    return {branch:((r[0]||'').trim())||'Stellantis',city:'',apptAr:(r[5]||'').trim(),apptEn:(r[4]||'').trim(),locAr:'',locEn:''};
+    return {branch:((r[0]||'').trim())||'Stellantis',city:'',apptAr:(r[2]||'').trim(),apptEn:(r[1]||'').trim(),locAr:'',locEn:''};
   }).filter(function(s){return (s.apptAr&&s.apptAr.length>10)||(s.apptEn&&s.apptEn.length>10);});
   _renderApptLoc('stApptSmsBody',norm,'var(--st)');
 }
