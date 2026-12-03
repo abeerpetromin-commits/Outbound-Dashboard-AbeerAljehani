@@ -2416,7 +2416,42 @@ body[data-brand="esc"]::before{box-shadow:0 1px 16px 0 rgba(217,83,79,.45)}
 .stbr-mail.sp-compact .stbr-mail-k{font-size:10px;min-width:20px}
 
 .sp-emk{display:inline-block;font-size:11px;font-weight:800;color:var(--text3);background:var(--surface2);border-radius:7px;padding:2px 10px;margin:8px 0 4px}
-
+/* ── Offers ── */
+.offers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
+.offer-card{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--oc,var(--st));border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.offer-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px 10px}
+.offer-brand{font-weight:800;font-size:14px;color:#fff;background:var(--oc,var(--st));border-radius:9px;padding:4px 14px}
+.offer-ends{margin-inline-start:auto;font-size:12px;font-weight:800;color:var(--amber);background:var(--amber-bg);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.offer-body{padding:4px 16px 12px;font-size:13px;line-height:1.85;color:var(--text);white-space:pre-line;direction:rtl;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;border-bottom:1px solid var(--border)}
+.offer-foot{padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.offer-pricelink{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font-weight:800;font-size:12.5px;color:var(--oc,var(--st));background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:8px 15px;text-decoration:none;transition:transform .15s}
+.offer-pricelink:hover{transform:translateY(-1px)}
+.offer-appt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface2);border:1px dashed var(--border2);border-radius:11px;padding:9px 12px}
+.offer-appt-k{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.offer-appt-v{font-weight:700;font-size:13px;color:var(--text);flex:1 1 auto;min-width:0}
+.offer-copy{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--text2);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:5px 11px;cursor:pointer}
+.offer-copy:hover{border-color:var(--border2);color:var(--text)}
+/* ── Offers + Booking Names split ── */
+.ob-split{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+.ob-offers .offers-grid{grid-template-columns:1fr}
+@media(max-width:900px){.ob-split{grid-template-columns:1fr}}
+/* ── Booking Names (compact · neutral · Inter) ── */
+.ob-booknames,.bk-section-head,.bk-grp,.bk-table{font-family:'Inter','Plus Jakarta Sans',sans-serif}
+.bk-section-head{margin:2px 0 12px;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);padding-bottom:7px}
+.bk-grp{background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 1px 2px rgba(16,24,40,.04);overflow:hidden;margin-bottom:10px}
+.bk-table{border-collapse:collapse;width:100%;font-size:10px}
+.bk-table th,.bk-table td{padding:5px 8px;border-bottom:1px solid var(--border);border-inline-end:1px solid var(--border);text-align:center;vertical-align:middle}
+.bk-table th:last-child,.bk-table td:last-child{border-inline-end:none}
+.bk-table tr:last-child td{border-bottom:none}
+.bk-table thead th{background:var(--surface2);font-weight:600;font-size:9px;color:var(--text3);letter-spacing:.06em;text-transform:uppercase}
+.bk-table thead th.bk-grp-name{text-align:start;font-weight:700;font-size:10.5px;color:var(--text2);letter-spacing:.04em}
+.bk-brand{text-align:start;font-weight:600;color:var(--text2);background:var(--surface2);white-space:nowrap;font-size:10px}
+.bk-brand.ni,.bk-brand.st,.bk-brand.baic{color:var(--text2)}
+.bk-cell{cursor:pointer;color:var(--text2);font-weight:500;transition:background .15s;line-height:1.4}
+.bk-cell:hover{background:#f0f3f8;color:var(--text)}
+.bk-cell.copied{background:#eef6f0;color:#2e7d52;font-weight:700}
+.bk-cell-empty{color:var(--text3)}
+@media(max-width:900px){.bk-table{font-size:11px}.bk-table th,.bk-table td{padding:7px 9px}}
 </style>
 </head>
 <body data-brand="stellantis">
@@ -2503,6 +2538,10 @@ body[data-brand="esc"]::before{box-shadow:0 1px 16px 0 rgba(217,83,79,.45)}
       <div class="nav-item nav-sf" onclick="show('salesforce',this)">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.3-8.8A6 6 0 0 0 4.9 12 3.5 3.5 0 0 0 6 19z"/></svg>
         Salesforce
+      </div>
+      <div class="nav-item nav-offers" onclick="show('offers',this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        Offers &amp; Booking Guidelines
       </div>
     </div>
     <button class="links-btn" id="linksBtn" onclick="openLinks(this)">
@@ -2842,6 +2881,24 @@ body[data-brand="esc"]::before{box-shadow:0 1px 16px 0 rgba(217,83,79,.45)}
     </div>
     <div class="sf-now" id="sfNow"></div>
     <div id="sfBody"><div class="grid-empty">Loading data from Google Sheets…</div></div>
+  </div>
+
+  <!-- OFFERS (live gid 1791834521) -->
+  <div id="tab-offers" class="tab-panel">
+    <div class="page-header"><div>
+      <div class="page-eyebrow" style="color:#b8860b">Campaigns</div>
+      <div class="page-title" style="color:#1a1a1a">Offers &amp; Booking Guidelines</div>
+      <div class="page-sub" style="margin-top:4px;display:flex;align-items:center;gap:8px">العروض وإرشادات الحجز لكل براند
+        <span class="live-badge" id="offersStatus"><span class="live-dot"></span>Loading…</span>
+      </div>
+    </div></div>
+    <div class="ob-split">
+      <div class="ob-offers"><div id="offersBody"><div class="grid-empty">Loading…</div></div></div>
+      <div class="ob-booknames">
+        <div class="bk-section-head">Booking Names <span style="font-weight:500;text-transform:none;letter-spacing:0">· اضغط أي اسم لنسخه</span></div>
+        <div id="bookNamesBody"><div class="grid-empty">Loading…</div></div>
+      </div>
+    </div>
   </div>
 
   <!-- PERFORMANCE PLAN (Outbound Handling) -->
@@ -4140,6 +4197,7 @@ function runLoader(id){
   if(id==='social')loadSocial();
   if(id==='schedule')loadSchedule();
   if(id==='salesforce')loadSalesforce();
+  if(id==='offers'){loadOffers();loadBookNames();}
   if(id==='warranty-nissan')loadWarrantyNissan();
   if(id==='nissan-ref')loadNissanRef();
   if(id==='nissan-smsloc')loadNissanSmsLoc();
@@ -4314,6 +4372,82 @@ async function loadSalesforce(){
   try{var rows=await fetchSheet(SF_GID);_SF=_sfParse(rows);_sfFillWho();_sfRenderedKey='force';_sfRender();_sfSyncBell();
     if(b)b.innerHTML='<span class="live-dot"></span>Live ✓';_sfStartClock();
   }catch(e){if(b)b.innerHTML='<span class="live-dot"></span>Cached';console.warn('sf',e);}
+}
+
+// ── OFFERS (live gid 1791834521) ──
+var OFFERS_GID='1791834521',_OFFERS=[];
+function _offersBrandColor(b){b=(b||'').toLowerCase();if(/stellantis|ستلانت|ستيلانت/.test(b))return 'var(--st)';if(/nissan|نيسان/.test(b))return 'var(--ni)';if(/baic|بايك/.test(b))return 'var(--baic)';return 'var(--accent)';}
+function _offersParse(rows){
+  rows=(rows||[]).filter(function(r){return r.some(function(c){return (c||'').trim()!=='';});});
+  if(rows.length&&/brand|العلامة|البراند|offer|العرض/i.test((rows[0]||[]).join(' ')))rows=rows.slice(1);
+  var g=function(r,i){return ((r[i]||'')+'').trim();};
+  return rows.map(function(r){
+    return {brand:g(r,0),ends:g(r,1),offer:g(r,2),link:g(r,3),appt:g(r,5)||g(r,4)};
+  }).filter(function(o){return o.brand||o.offer;});
+}
+function _offersCopy(btn,txt){try{navigator.clipboard.writeText(txt);}catch(e){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e2){}}var s=btn.querySelector('span');if(s){var o=s.textContent;s.textContent='Copied ✓';setTimeout(function(){s.textContent=o;},1300);}}
+function _offersRender(list){
+  var host=document.getElementById('offersBody');if(!host)return;
+  if(!list.length){host.innerHTML='<div class="grid-empty">لا توجد عروض حالياً</div>';return;}
+  host.innerHTML='<div class="offers-grid">'+list.map(function(o){
+    var c=_offersBrandColor(o.brand);
+    var ends=o.ends?'<span class="offer-ends">⏳ '+_annEsc(o.ends)+'</span>':'';
+    var link=(o.link&&/^https?:/i.test(o.link))?'<a class="offer-pricelink" href="'+_annEsc(o.link)+'" target="_blank" rel="noopener">🏷️ Spare Parts Price List ↗</a>':'';
+    var appt=o.appt?'<div class="offer-appt"><span class="offer-appt-k">Appointment</span><span class="offer-appt-v">'+_annEsc(o.appt)+'</span><button type="button" class="offer-copy" onclick="_offersCopy(this,'+JSON.stringify(o.appt).replace(/"/g,'&quot;')+')">📋<span>Copy</span></button></div>':'';
+    return '<div class="offer-card" style="--oc:'+c+'">'+
+      '<div class="offer-head"><span class="offer-brand">'+_annEsc(o.brand||'Offer')+'</span>'+ends+'</div>'+
+      (o.offer?'<div class="offer-body">'+_annEsc(o.offer)+'</div>':'')+
+      ((link||appt)?'<div class="offer-foot">'+link+appt+'</div>':'')+
+    '</div>';
+  }).join('')+'</div>';
+}
+async function loadOffers(){
+  var st=document.getElementById('offersStatus');
+  if(st)st.innerHTML='<span class="live-dot"></span>Updating…';
+  try{var rows=await fetchSheet(OFFERS_GID);_OFFERS=_offersParse(rows);if(!_OFFERS.length)throw new Error('empty');_offersRender(_OFFERS);
+    if(st){st.innerHTML='<span class="live-dot"></span>Live ✓';st.style.background='var(--green-bg)';st.style.color='var(--green)';}
+  }catch(e){var h=document.getElementById('offersBody');if(h)h.innerHTML='<div class="grid-empty">تعذّر التحميل</div>';if(st){st.innerHTML='<span class="live-dot"></span>Cached';}console.warn('offers',e);}
+}
+
+// ── BOOKING NAMES (live) — A: Group · B: Brand · C: PMS · D: GR · E: Recall ──
+var BOOKNAMES_GID='1791834521'; /* same tab as offers unless a separate gid is provided */
+function _bkBrandCls(b){b=(b||'').toLowerCase();return /nissan|نيسان/.test(b)?'ni':/stellantis|ستلانت|ستيلانت/.test(b)?'st':/baic|بايك/.test(b)?'baic':'';}
+function _bkParse(rows){
+  rows=(rows||[]).filter(function(r){return r.some(function(c){return (c||'').trim()!=='';});});
+  var g=function(r,i){return ((r[i]||'')+'').trim();};
+  var cols=['PMS','GR','Recall'];
+  if(rows.length&&/booking|names|brand|pms|العلامة|الاسم/i.test((rows[0]||[]).join(' '))){cols=[g(rows[0],2)||'PMS',g(rows[0],3)||'GR',g(rows[0],4)||'Recall'];rows=rows.slice(1);}
+  var groups=[],map={};
+  rows.forEach(function(r){
+    var grp=g(r,0),brand=g(r,1);
+    var vals=[g(r,2),g(r,3),g(r,4)];
+    if(!brand&&!vals.some(Boolean))return;
+    var key=grp||(groups.length?groups[groups.length-1].name:'');
+    if(!map[key]){map[key]={name:key,rows:[]};groups.push(map[key]);}
+    map[key].rows.push({brand:brand,vals:vals});
+  });
+  return {cols:cols,groups:groups};
+}
+function _bkCopy(el,txt){try{navigator.clipboard.writeText(txt);}catch(e){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e2){}}el.classList.add('copied');var o=el.getAttribute('data-t')||el.textContent;el.setAttribute('data-t',o);el.textContent='✓ Copied';setTimeout(function(){el.textContent=o;el.classList.remove('copied');},1100);}
+function _bkRender(data){
+  var host=document.getElementById('bookNamesBody');if(!host)return;
+  if(!data.groups.length){host.innerHTML='<div class="grid-empty">لا توجد بيانات</div>';return;}
+  host.innerHTML=data.groups.map(function(grp){
+    var head='<tr><th class="bk-grp-name">'+_annEsc(grp.name)+'</th><th>'+data.cols.map(_annEsc).join('</th><th>')+'</th></tr>';
+    var body=grp.rows.map(function(r){
+      var cells=r.vals.map(function(v){
+        if(!v)return '<td class="bk-cell-empty">—</td>';
+        return '<td class="bk-cell" title="اضغط للنسخ" onclick="_bkCopy(this,'+JSON.stringify(v).replace(/"/g,'&quot;')+')">'+_annEsc(v)+'</td>';
+      }).join('');
+      return '<tr><td class="bk-brand '+_bkBrandCls(r.brand)+'">'+_annEsc(r.brand||'—')+'</td>'+cells+'</tr>';
+    }).join('');
+    return '<div class="bk-grp"><table class="bk-table"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>';
+  }).join('');
+}
+async function loadBookNames(){
+  var host=document.getElementById('bookNamesBody');
+  try{var rows=await fetchSheet(BOOKNAMES_GID);_bkRender(_bkParse(rows));}
+  catch(e){if(host)host.innerHTML='<div class="grid-empty">تعذّر التحميل</div>';console.warn('booknames',e);}
 }
 
 // ── CSV ──
