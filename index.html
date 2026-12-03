@@ -2431,27 +2431,34 @@ body[data-brand="esc"]::before{box-shadow:0 1px 16px 0 rgba(217,83,79,.45)}
 .offer-appt-v{font-weight:700;font-size:13px;color:var(--text);flex:1 1 auto;min-width:0}
 .offer-copy{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--text2);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:5px 11px;cursor:pointer}
 .offer-copy:hover{border-color:var(--border2);color:var(--text)}
+.offer-copy.done{background:#eef6f0;color:#2e7d52;border-color:#bfe3cd}
 /* ── Offers + Booking Names split ── */
-.ob-split{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+.ob-split{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
 .ob-offers .offers-grid{grid-template-columns:1fr}
 @media(max-width:900px){.ob-split{grid-template-columns:1fr}}
-/* ── Booking Names (compact · neutral · Inter) ── */
+/* ── Booking Names (clean neutral cards) ── */
 .ob-booknames,.bk-section-head,.bk-grp,.bk-table{font-family:'Inter','Plus Jakarta Sans',sans-serif}
-.bk-section-head{margin:2px 0 12px;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);padding-bottom:7px}
-.bk-grp{background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 1px 2px rgba(16,24,40,.04);overflow:hidden;margin-bottom:10px}
-.bk-table{border-collapse:collapse;width:100%;font-size:10px}
-.bk-table th,.bk-table td{padding:5px 8px;border-bottom:1px solid var(--border);border-inline-end:1px solid var(--border);text-align:center;vertical-align:middle}
+.bk-section-head{margin:2px 0 14px;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);padding-bottom:8px}
+.bk-grp{background:#fff;border:1px solid #e7e4dd;border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.05);overflow:hidden;margin-bottom:20px}
+.bk-table{border-collapse:collapse;width:100%;font-size:11.5px}
+.bk-table th,.bk-table td{padding:11px 14px;border-bottom:1px solid #eeebe4;border-inline-end:1px solid #eeebe4;text-align:center;vertical-align:middle}
 .bk-table th:last-child,.bk-table td:last-child{border-inline-end:none}
 .bk-table tr:last-child td{border-bottom:none}
-.bk-table thead th{background:var(--surface2);font-weight:600;font-size:9px;color:var(--text3);letter-spacing:.06em;text-transform:uppercase}
-.bk-table thead th.bk-grp-name{text-align:start;font-weight:700;font-size:10.5px;color:var(--text2);letter-spacing:.04em}
-.bk-brand{text-align:start;font-weight:600;color:var(--text2);background:var(--surface2);white-space:nowrap;font-size:10px}
-.bk-brand.ni,.bk-brand.st,.bk-brand.baic{color:var(--text2)}
-.bk-cell{cursor:pointer;color:var(--text2);font-weight:500;transition:background .15s;line-height:1.4}
-.bk-cell:hover{background:#f0f3f8;color:var(--text)}
-.bk-cell.copied{background:#eef6f0;color:#2e7d52;font-weight:700}
+.bk-table thead th{background:#f7f5f1;font-weight:600;font-size:11px;color:#8a8577;letter-spacing:.01em}
+.bk-table thead th.bk-grp-name{text-align:start;font-weight:700;font-size:11.5px;color:#55514a}
+.bk-brand{text-align:center;font-weight:700;color:#55514a;background:#faf9f6;white-space:nowrap}
+.bk-brand.ni,.bk-brand.st,.bk-brand.baic{color:#55514a}
+.bk-cell{cursor:pointer;color:#5b5750;font-weight:500;transition:background .15s;line-height:1.45}
+.bk-cell:hover{background:#f3f1ec;color:#2a2722}
+.bk-cell.copied{background:#eef6f0;color:#2e7d52}
 .bk-cell-empty{color:var(--text3)}
-@media(max-width:900px){.bk-table{font-size:11px}.bk-table th,.bk-table td{padding:7px 9px}}
+html[data-theme="dark"] .bk-grp{background:var(--surface);border-color:var(--border)}
+html[data-theme="dark"] .bk-table th,html[data-theme="dark"] .bk-table td{border-color:var(--border)}
+html[data-theme="dark"] .bk-table thead th{background:var(--surface2);color:var(--text3)}
+html[data-theme="dark"] .bk-table thead th.bk-grp-name{color:var(--text2)}
+html[data-theme="dark"] .bk-brand{background:var(--surface2);color:var(--text2)}
+html[data-theme="dark"] .bk-cell{color:var(--text2)}
+@media(max-width:900px){.bk-table{font-size:11px}.bk-table th,.bk-table td{padding:9px 10px}}
 </style>
 </head>
 <body data-brand="stellantis">
@@ -4382,10 +4389,12 @@ function _offersParse(rows){
   if(rows.length&&/brand|العلامة|البراند|offer|العرض/i.test((rows[0]||[]).join(' ')))rows=rows.slice(1);
   var g=function(r,i){return ((r[i]||'')+'').trim();};
   return rows.map(function(r){
-    return {brand:g(r,0),ends:g(r,1),offer:g(r,2),link:g(r,3),appt:g(r,5)||g(r,4)};
+    var link='';for(var i=3;i<=7;i++){if(/^https?:\/\//i.test(g(r,i))){link=g(r,i);break;}}
+    var notes=[];for(var j=3;j<=7;j++){var v=g(r,j);if(v&&!/^https?:\/\//i.test(v))notes.push(v);}
+    return {brand:g(r,0),ends:g(r,1),offer:g(r,2),link:link,appt:notes.join(' ')};
   }).filter(function(o){return o.brand||o.offer;});
 }
-function _offersCopy(btn,txt){try{navigator.clipboard.writeText(txt);}catch(e){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e2){}}var s=btn.querySelector('span');if(s){var o=s.textContent;s.textContent='Copied ✓';setTimeout(function(){s.textContent=o;},1300);}}
+function _offersCopy(btn,txt){try{navigator.clipboard.writeText(txt);}catch(e){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e2){}}btn.classList.add('done');setTimeout(function(){btn.classList.remove('done');},900);}
 function _offersRender(list){
   var host=document.getElementById('offersBody');if(!host)return;
   if(!list.length){host.innerHTML='<div class="grid-empty">لا توجد عروض حالياً</div>';return;}
@@ -4428,7 +4437,7 @@ function _bkParse(rows){
   });
   return {cols:cols,groups:groups};
 }
-function _bkCopy(el,txt){try{navigator.clipboard.writeText(txt);}catch(e){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e2){}}el.classList.add('copied');var o=el.getAttribute('data-t')||el.textContent;el.setAttribute('data-t',o);el.textContent='✓ Copied';setTimeout(function(){el.textContent=o;el.classList.remove('copied');},1100);}
+function _bkCopy(el,txt){try{navigator.clipboard.writeText(txt);}catch(e){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e2){}}el.classList.add('copied');setTimeout(function(){el.classList.remove('copied');},850);}
 function _bkRender(data){
   var host=document.getElementById('bookNamesBody');if(!host)return;
   if(!data.groups.length){host.innerHTML='<div class="grid-empty">لا توجد بيانات</div>';return;}
