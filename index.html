@@ -4410,7 +4410,7 @@ async function loadOffers(){
 }
 
 // ── BOOKING NAMES (live) — A: Group · B: Brand · C: PMS · D: GR · E: Recall ──
-var BOOKNAMES_GID='1791834521'; /* same tab as offers unless a separate gid is provided */
+var BOOKNAMES_GID='786583111'; /* Table3: Bookings Names · Brand · PMS · GR · Recall */
 function _bkBrandCls(b){b=(b||'').toLowerCase();return /nissan|نيسان/.test(b)?'ni':/stellantis|ستلانت|ستيلانت/.test(b)?'st':/baic|بايك/.test(b)?'baic':'';}
 function _bkParse(rows){
   rows=(rows||[]).filter(function(r){return r.some(function(c){return (c||'').trim()!=='';});});
