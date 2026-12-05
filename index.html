@@ -2437,10 +2437,13 @@ body[data-brand="esc"]::before{box-shadow:0 1px 16px 0 rgba(217,83,79,.45)}
 .ob-offers .offers-grid{grid-template-columns:1fr}
 @media(max-width:900px){.ob-split{grid-template-columns:1fr}}
 /* ── Win Back Activity (master-detail, clean neutral) ── */
-.wb-offer-banner{display:flex;align-items:center;gap:11px;background:linear-gradient(90deg,#fff8ec,#fffdf7);border:1px solid #ecd9a8;border-right:4px solid #b8860b;border-radius:12px;padding:14px 18px;margin-bottom:20px;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;direction:rtl;font-size:14px;font-weight:600;color:#5c4a1a;line-height:1.7}
-.wb-offer-ic{flex:none;font-size:18px}
+.wb-offer-banner{display:flex;align-items:flex-start;gap:11px;background:linear-gradient(90deg,#fff8ec,#fffdf7);border:1px solid #ecd9a8;border-right:4px solid #b8860b;border-radius:12px;padding:14px 18px;margin-bottom:20px;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;direction:rtl;font-size:14px;font-weight:600;color:#5c4a1a;line-height:1.75}
+.wb-offer-ic{flex:none;font-size:18px;margin-top:1px}
+.wb-offer-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .wb-offer-banner b{color:#b8860b;font-weight:800}
 .wb-offer-hl{background:#1257c4;color:#fff;font-weight:800;padding:2px 9px;border-radius:7px;white-space:nowrap}
+.wb-offer-br{font-size:13px;font-weight:700;color:#6b5a2a}
+.wb-offer-note{color:#c3002f;font-weight:800}
 .wb-shell{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start;font-family:'Inter','Plus Jakarta Sans',sans-serif}
 .wb-side{display:flex;flex-direction:column;gap:10px}
 .wb-item{display:flex;align-items:center;gap:11px;width:100%;text-align:right;background:#fff;border:1px solid #e7e4dd;border-radius:12px;padding:13px 14px;cursor:pointer;transition:.15s;box-shadow:0 1px 2px rgba(16,24,40,.04)}
@@ -2966,7 +2969,10 @@ html[data-theme="dark"] .bk-cell{color:var(--text2)}
     </div></div>
     <div class="wb-offer-banner">
       <span class="wb-offer-ic">🎯</span>
-      <span>العرض خصم <b>40%</b> على <span class="wb-offer-hl">كامل الفاتورة</span> سواءً ( قطع غيار + أجور اليد + الصيانة + الأعطال ) بمراكز خدمة بترومين ستيلانتس الرئيسية</span>
+      <div class="wb-offer-tx">
+        <div>العرض خصم <b>40%</b> على <span class="wb-offer-hl">كامل الفاتورة</span> سواءً ( قطع غيار + أجور اليد + الصيانة + الأعطال )</div>
+        <div class="wb-offer-br">📍 بفروع بترومين ستيلانتس الرئيسية: الرياض · جدة · الخبر <span class="wb-offer-note">( لا يستقبل الرام )</span> · الدمام · حائل · مكة</div>
+      </div>
     </div>
     <div class="wb-shell">
       <div class="wb-side" id="winbackList"></div>
@@ -3625,13 +3631,6 @@ html[data-theme="dark"] .bk-cell{color:var(--text2)}
     <div style="display:flex;justify-content:center;margin-bottom:12px">
       <a class="stbr-pricepill" href="https://docs.google.com/spreadsheets/d/1c3n-4Lek4LgmBgV1LooFCynDtAIug5JbrBqR5PQViR0/edit?usp=sharing" target="_blank" rel="noopener">🏷️ Price List ↗</a>
     </div>
-    <div class="stbr-mail">
-      <div class="stbr-mail-col">
-        <div class="stbr-mail-h">✉️ Request</div>
-        <div class="stbr-mail-row"><span class="stbr-mail-k">TO</span><span class="stbr-mail-chip">Manager Branch</span></div>
-        <div class="stbr-mail-row"><span class="stbr-mail-k">CC</span><span class="stbr-mail-chip">Abeer.aljehani@petromin.com</span><span class="stbr-mail-chip">cs.agent@petromin.com</span></div>
-      </div>
-    </div>
     <div style="display:flex;justify-content:flex-end;margin-bottom:6px">
       <span class="live-badge" id="stBranchesStatus"><span class="live-dot"></span>Loading...</span>
     </div>
@@ -3641,13 +3640,6 @@ html[data-theme="dark"] .bk-cell{color:var(--text2)}
   <div id="tab-spareparts-stellantis" class="tab-panel">
     <div style="display:flex;justify-content:center;margin-bottom:12px">
       <a class="stbr-pricepill" href="https://docs.google.com/spreadsheets/d/1c3n-4Lek4LgmBgV1LooFCynDtAIug5JbrBqR5PQViR0/edit?usp=sharing" target="_blank" rel="noopener">🏷️ Price List ↗</a>
-    </div>
-    <div class="stbr-mail">
-      <div class="stbr-mail-col">
-        <div class="stbr-mail-h">✉️ Request</div>
-        <div class="stbr-mail-row"><span class="stbr-mail-k">TO</span><span class="stbr-mail-chip">Manager Branch</span></div>
-        <div class="stbr-mail-row"><span class="stbr-mail-k">CC</span><span class="stbr-mail-chip">Abeer.aljehani@petromin.com</span><span class="stbr-mail-chip">cs.agent@petromin.com</span></div>
-      </div>
     </div>
     <div style="display:flex;justify-content:flex-end;margin-bottom:6px">
       <span class="live-badge" id="sparePartsStatus"><span class="live-dot"></span>Loading...</span>
@@ -3659,13 +3651,6 @@ html[data-theme="dark"] .bk-cell{color:var(--text2)}
   <div id="tab-spareparts-nissan" class="tab-panel">
     <div style="display:flex;justify-content:center;margin-bottom:12px">
       <a class="stbr-pricepill" style="color:var(--ni)" href="https://docs.google.com/spreadsheets/d/1AWxsnTpbu4mYyPeKcSQOWRwVj9luQInPnIGJv4W32_g/edit?gid=721210659#gid=721210659" target="_blank" rel="noopener">🏷️ Price List ↗</a>
-    </div>
-    <div class="stbr-mail">
-      <div class="stbr-mail-col">
-        <div class="stbr-mail-h">✉️ Request</div>
-        <div class="stbr-mail-row"><span class="stbr-mail-k">TO</span><span class="stbr-mail-chip">Manager Branch</span></div>
-        <div class="stbr-mail-row"><span class="stbr-mail-k">CC</span><span class="stbr-mail-chip">Abeer.aljehani@petromin.com</span><span class="stbr-mail-chip">o.alghamdi@petromin.com</span><span class="stbr-mail-chip">cs.agent@petromin.com</span></div>
-      </div>
     </div>
     <div style="display:flex;justify-content:flex-end;margin-bottom:6px">
       <span class="live-badge" id="nissanSpareStatus"><span class="live-dot"></span>Loading...</span>
@@ -6336,10 +6321,13 @@ function _stbrCity(branch){
 function _stbrParse(raw){
   if(!raw||!raw.length)return [];
   var out=[];
-  for(var i=0;i<raw.length;i++){var r=raw[i]||[];var nm=(r[1]||"").trim();
+  for(var i=0;i<raw.length;i++){var r=raw[i]||[];var nm=(r[1]||"").trim();var _reg=(r[0]||"").trim();
     if(!nm)continue;
     if(i===0 && /^(branch|name|service|region|الفرع|المنطقة|الاسم)/i.test(nm))continue;
-    out.push({region:(r[0]||"").trim(), branch:nm.replace(/\s{2,}/g," "),
+    /* skip email-routing rows that are not real branches (Other / TO / CC · for Complaint/Request · Manager Branch · emails) */
+    if(/^(to|cc|bcc|other)$/i.test(_reg))continue;
+    if(/^for\s+(complaint|request)/i.test(nm)||/^manager\s+branch/i.test(nm)||/@/.test(nm)||/crteam/i.test(nm))continue;
+    out.push({region:_reg, branch:nm.replace(/\s{2,}/g," "),
       svc:(r[2]||"").trim(), addr:(r[3]||"").trim(), phone:(r[4]||"").trim(),
       mgr:(r[5]||"").trim(), email:(r[6]||"").trim(), hours:(r[7]||"").trim(), map:(r[8]||"").trim()});
   }
