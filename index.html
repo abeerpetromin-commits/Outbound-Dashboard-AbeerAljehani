@@ -2436,6 +2436,51 @@ body[data-brand="esc"]::before{box-shadow:0 1px 16px 0 rgba(217,83,79,.45)}
 .ob-split{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
 .ob-offers .offers-grid{grid-template-columns:1fr}
 @media(max-width:900px){.ob-split{grid-template-columns:1fr}}
+/* ── Win Back Activity (master-detail, clean neutral) ── */
+.wb-offer-banner{display:flex;align-items:center;gap:11px;background:linear-gradient(90deg,#fff8ec,#fffdf7);border:1px solid #ecd9a8;border-right:4px solid #b8860b;border-radius:12px;padding:14px 18px;margin-bottom:20px;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;direction:rtl;font-size:14px;font-weight:600;color:#5c4a1a;line-height:1.7}
+.wb-offer-ic{flex:none;font-size:18px}
+.wb-offer-banner b{color:#b8860b;font-weight:800}
+.wb-offer-hl{background:#1257c4;color:#fff;font-weight:800;padding:2px 9px;border-radius:7px;white-space:nowrap}
+.wb-shell{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start;font-family:'Inter','Plus Jakarta Sans',sans-serif}
+.wb-side{display:flex;flex-direction:column;gap:10px}
+.wb-item{display:flex;align-items:center;gap:11px;width:100%;text-align:right;background:#fff;border:1px solid #e7e4dd;border-radius:12px;padding:13px 14px;cursor:pointer;transition:.15s;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.wb-item:hover{border-color:#d8d3c8;background:#faf9f6}
+.wb-item.active{border-color:#b8860b;background:#fff;box-shadow:0 2px 8px rgba(184,134,11,.12)}
+.wb-item-ic{flex:none;width:34px;height:34px;border-radius:9px;background:#f4f1ea;display:flex;align-items:center;justify-content:center;color:#b8860b}
+.wb-item.active .wb-item-ic{background:#f6efdd}
+.wb-item-ic svg{width:17px;height:17px}
+.wb-item-tx{flex:1;min-width:0}
+.wb-item-tt{display:block;font-size:13px;font-weight:700;color:var(--text);line-height:1.3}
+.wb-item-sb{display:block;font-size:11px;color:var(--text3);margin-top:3px;line-height:1.3}
+.wb-detail{min-width:0}
+.wb-detail .grid-empty{padding:40px}
+.wb-dhead{margin:2px 0 14px;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);padding-bottom:8px}
+.wb-dhead span{font-weight:500;text-transform:none;letter-spacing:0;color:var(--text3)}
+/* script — structured sections */
+.wb-sc{display:flex;flex-direction:column;gap:13px;direction:rtl;font-family:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif}
+.wb-sc-block{background:#fff;border:1px solid #e7e4dd;border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.04);overflow:hidden}
+.wb-sc-label{display:flex;align-items:center;gap:9px;background:#f7f5f1;padding:11px 16px;font-weight:700;font-size:13px;color:#1a1a1a;border-right:3px solid #b8860b}
+.wb-sc-block:has(.wb-sc-text) .wb-sc-label{border-bottom:1px solid #eceae4}
+.wb-sc-label.num{border-right-color:var(--st)}
+.wb-sc-num{flex:none;width:23px;height:23px;border-radius:7px;background:var(--st);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.wb-sc-text{padding:14px 18px;font-size:13.5px;line-height:2.05;color:var(--text2);white-space:pre-line}
+.wb-copyall{display:inline-flex;align-items:center;gap:7px;margin-bottom:14px;background:#faf9f6;border:1px solid #e7e4dd;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;font-family:'Inter',sans-serif;transition:.15s}
+.wb-copyall:hover{background:#f4f1ea}
+.wb-copyall.done{background:#eef6f0;color:#2e7d52;border-color:#bfe3cd}
+/* booking table (matches Booking Names) */
+.wb-grp{background:#fff;border:1px solid #e7e4dd;border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.05);overflow:hidden;margin-bottom:20px}
+.wb-table{border-collapse:collapse;width:100%;font-size:11.5px}
+.wb-table th{background:#f7f5f1;color:var(--text3);font-weight:700;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:11px 14px;border-bottom:1px solid #e7e4dd;white-space:nowrap}
+.wb-table th.wb-grp-name{text-align:right;color:#1a1a1a;font-size:12px}
+.wb-table td{padding:11px 14px;border-bottom:1px solid #f0ede7;text-align:center;vertical-align:middle;line-height:1.5}
+.wb-table tbody tr:last-child td{border-bottom:none}
+.wb-brand{background:#faf9f6;font-weight:700;color:#1a1a1a;text-align:right;white-space:nowrap}
+.wb-brand.ni{color:var(--ni)}.wb-brand.st{color:var(--st)}.wb-brand.baic{color:var(--baic)}
+.wb-cell{cursor:pointer;transition:background .15s;color:var(--text2)}
+.wb-cell:hover{background:#f4f1ea}
+.wb-cell.copied{background:#eef6f0;color:#2e7d52}
+.wb-cell-empty{color:var(--text3)}
+@media(max-width:820px){.wb-shell{grid-template-columns:1fr}.wb-side{flex-direction:row;flex-wrap:wrap}.wb-item{flex:1;min-width:150px}}
 /* ── Booking Names (clean neutral cards) ── */
 .ob-booknames,.bk-section-head,.bk-grp,.bk-table{font-family:'Inter','Plus Jakarta Sans',sans-serif}
 .bk-section-head{margin:2px 0 14px;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);padding-bottom:8px}
@@ -2549,6 +2594,10 @@ html[data-theme="dark"] .bk-cell{color:var(--text2)}
       <div class="nav-item nav-offers" onclick="show('offers',this)">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
         Offers &amp; Booking Guidelines
+      </div>
+      <div class="nav-item nav-winback" onclick="show('winback',this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        Win Back Activity
       </div>
     </div>
     <button class="links-btn" id="linksBtn" onclick="openLinks(this)">
@@ -2905,6 +2954,23 @@ html[data-theme="dark"] .bk-cell{color:var(--text2)}
         <div class="bk-section-head">Booking Names <span style="font-weight:500;text-transform:none;letter-spacing:0">· اضغط أي اسم لنسخه</span></div>
         <div id="bookNamesBody"><div class="grid-empty">Loading…</div></div>
       </div>
+    </div>
+  </div>
+
+  <!-- WIN BACK ACTIVITY -->
+  <div id="tab-winback" class="tab-panel">
+    <div class="page-header"><div>
+      <div class="page-eyebrow" style="color:#b8860b">Campaigns</div>
+      <div class="page-title" style="color:#1a1a1a">Win Back Activity</div>
+      <div class="page-sub" style="margin-top:4px">سكربتات استرجاع العملاء + أسماء الحجز · خصم 40%</div>
+    </div></div>
+    <div class="wb-offer-banner">
+      <span class="wb-offer-ic">🎯</span>
+      <span>العرض خصم <b>40%</b> على <span class="wb-offer-hl">كامل الفاتورة</span> سواءً ( قطع غيار + أجور اليد + الصيانة + الأعطال ) بمراكز خدمة بترومين ستيلانتس الرئيسية</span>
+    </div>
+    <div class="wb-shell">
+      <div class="wb-side" id="winbackList"></div>
+      <div class="wb-detail" id="winbackDetail"></div>
     </div>
   </div>
 
@@ -4205,6 +4271,7 @@ function runLoader(id){
   if(id==='schedule')loadSchedule();
   if(id==='salesforce')loadSalesforce();
   if(id==='offers'){loadOffers();loadBookNames();}
+  if(id==='winback')loadWinBack();
   if(id==='warranty-nissan')loadWarrantyNissan();
   if(id==='nissan-ref')loadNissanRef();
   if(id==='nissan-smsloc')loadNissanSmsLoc();
@@ -4457,6 +4524,119 @@ async function loadBookNames(){
   var host=document.getElementById('bookNamesBody');
   try{var rows=await fetchSheet(BOOKNAMES_GID);_bkRender(_bkParse(rows));}
   catch(e){if(host)host.innerHTML='<div class="grid-empty">تعذّر التحميل</div>';console.warn('booknames',e);}
+}
+
+// ── WIN BACK ACTIVITY (master-detail: 2 scripts + booking names) ──
+var WB_SCRIPT_WINBACK=['الموظفة:',
+'السلام عليكم أستاذ [اسم العميل]، معك عبير من بترومين ستيلانتس، وقتك مناسب؟',
+'',
+'يعطيك العافية، وبما أنه صار لك فترة من آخر زيارة، و لانك عميل مميز حابين نبلغك عن عرض خاص مقدم لك من بترومين ستيلانتس لنهاية شهر ديسمبر.',
+'',
+'وفرنا لك خصمًا حصريًا بنسبة 40% على خدمات الصيانة في مراكز بترومين موبار ستيلانتس، حتى تقدر تستفيد من خدماتنا وترجع تصون سيارتك بأسعار مميزة.',
+'',
+'ولا يهمك أبدًا، حابين نوضح لك أن العرض لا يزال متاحًا حتى نهاية شهر ديسمبر. هل تحب أساعدك في حجز موعد والاستفادة من العرض قبل انتهائه؟',
+'',
+'في حال العميل مهتم:',
+'يسعدنا خدمتك، ممكن أعرف نوع وموديل سيارتك؟ وأي فرع يناسبك عشان ننسق لك الموعد؟',
+'',
+'في حال العميل متردد:',
+'العرض فرصة للاستفادة من خصم 40% على كامل الخدمات ببترومين ستيلانتس، وحابين نساعدك تستفيد منه قبل انتهاء فترة العرض.',
+'',
+'إذا رفض حجز الموعد : ما في مشكلة أبدًا، بس إذا ممكن، حابين نعرف السبب عشان نقدر نحسن من خدماتنا أو نساعدك بشكل أفضل في المستقبل.',
+'',
+'في حالة تم حجز الموعد: شكراً لوقتك راح توصلك رسالة بتفاصيل الموعد عن طريق الرسائل النصية , هل حاب أساعدك بأي شي أخر ؟',
+'',
+'الموظفة ختام المحادثه:',
+'شكراً لك استاذ (فلان) على وقتك ، إذا احتجت أي خدمة ، تقدر تتواصل معنا اتصال او على الواتساب مباشرة.',
+'',
+'يومك سعيد'];
+var WB_SCRIPT_NOTINT=['بداية المحاولة:',
+'«أستاذي، ممكن آخذ من وقتك دقيقة بس؟ يهمنا نعرف رأيك عشان نقدر نطور عروضنا ونقدم لكم شي يناسب احتياجاتكم أكثر.',
+'ممكن أعرف إيش اللي ما ناسبك في العرض؟ هل هو السعر؟ أو الموقع بعيد عنك؟ أو إنك ما تحب تتقيد بمواعيد محددة؟ أو فيه سبب ثاني؟»',
+'',
+'حسب اعتراض العميل:',
+'',
+'1. إذا قال السعر غالي:',
+'«فاهمه عليك، وأكيد السعر يفرق معاك. بس حابين نستفيد من الفرصة ونقدم لك العرض تقدر تطلب قطع غيار و تستفيد من العرض/أفضل قيمة ممكنة لو كان السعر مناسب لك، ممكن تفكر تستفيد من العرض؟»',
+'',
+'2. إذا قال الموقع بعيد:',
+'«طيب ممكن أعرف أي منطقة تناسبك أكثر؟ عشان نشوف إذا فيه مركز خدمة أقرب لك ونقدر نخدمك بشكل أفضل.»',
+'',
+'3. إذا ما يحب يتقيد بمواعيد:',
+'«فاهم عليك، أكيد الواحد يحب يكون عنده مرونة في وقته. لكن نقدر ننسق لك موعد يناسب جدولك حسب المواعيد المتاحة، إيش رأيك؟»',
+'',
+'4. إذا قال ما يحتاج الخدمة حالياً:',
+'«أكيد، بس ممكن أعرف هل سويت الصيانة مؤخراً أو إنك مو محتاجها حالياً؟ عشان نقدر نحدد الوقت المناسب للتواصل معاك.»',
+'',
+'5. إذا قال مو مهتم نهائياً:',
+'«ولا يهمك، بس حابين نعرف هل فيه شي معين خلاله ما تهتم بالعرض؟ يهمنا نسمع ملاحظاتك ونستفيد منها في تطوير خدماتنا.»',
+'',
+'الإغلاق:',
+'«يعطيك العافية على وقتك، وشكراً إنك شاركتنا رأيك، وإن شاء الله نكون دائماً عند حسن ظنك ونخدمك في المرات الجاية.»',
+'',
+'ملاحظة مهمة : لا تكتفي بتسجيل Not Interested مباشرة. حاولوا تفهمون سبب عدم اهتمام العميل، واسألوه بطريقة ودية، يمكن يكون عنده اعتراض بسيط نقدر نتعامل معاه ونحوّل عدم الاهتمام إلى حجز.'];
+var WB_NAMES={cols:['PMS','GR','Recall'],group:'Win Back',rows:[
+  {src:'Call Center',vals:['CC- PMS - 10000K - Ram 2026 - Win Back 40%','CC- GR - Engine Failure - Ram 2026 - Win Back 40%','CC-Recall ( Recall Code ) Ram 2026 - Win Back 40%']},
+  {src:'Whatsapp',vals:['WA- PMS - 10000K - Ram 2026 - Win Back 40%','WA- GR - Engine Failure - Ram 2026 - Win Back 40%','WA-Recall ( Recall Code ) Ram 2026 - Win Back 40%']}
+]};
+var WB_ITEMS=[
+  {id:'wb',title:'سكربت Win Back',sub:'استرجاع العملاء · خصم 40%',icon:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',kind:'script',data:WB_SCRIPT_WINBACK},
+  {id:'ni',title:'سكربت العملاء غير المهتمين',sub:'معالجة الاعتراضات',icon:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',kind:'script',data:WB_SCRIPT_NOTINT},
+  {id:'bk',title:'أسماء الحجز Booking Names',sub:'Call Center · Whatsapp',icon:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="22"/>',kind:'names'}
+];
+function _wbEsc(s){return (s==null?'':''+s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function _wbCopyCell(el,txt){try{navigator.clipboard.writeText(txt);}catch(e){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e2){}}el.classList.add('copied');setTimeout(function(){el.classList.remove('copied');},850);}
+function _wbCopyAll(btn,txt){try{navigator.clipboard.writeText(txt);}catch(e){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e2){}}btn.classList.add('done');var o=btn.querySelector('span');var t=o?o.textContent:'';if(o)o.textContent='تم النسخ ✓';setTimeout(function(){btn.classList.remove('done');if(o)o.textContent=t;},1200);}
+function _wbRenderScript(lines){
+  var full=lines.join('\n');
+  var isHead=function(l){return /[:：]\s*$/.test(l)||/^\d+\.\s/.test(l);};
+  var blocks=[],cur=null;
+  lines.forEach(function(l){
+    if(l==='')return;
+    if(isHead(l)){cur={head:l,body:[]};blocks.push(cur);}
+    else{if(!cur){cur={head:'',body:[]};blocks.push(cur);}cur.body.push(l);}
+  });
+  var html=blocks.map(function(b){
+    var num=/^(\d+)\.\s*/.exec(b.head);
+    var htxt=num?b.head.replace(/^\d+\.\s*/,''):b.head;
+    var label=b.head?'<div class="wb-sc-label'+(num?' num':'')+'">'+(num?'<span class="wb-sc-num">'+num[1]+'</span>':'')+'<span>'+_wbEsc(htxt)+'</span></div>':'';
+    var body=b.body.length?'<div class="wb-sc-text">'+b.body.map(_wbEsc).join('\n')+'</div>':'';
+    return '<div class="wb-sc-block">'+label+body+'</div>';
+  }).join('');
+  return '<button type="button" class="wb-copyall" onclick="_wbCopyAll(this,'+JSON.stringify(full).replace(/"/g,'&quot;')+')">📋<span>نسخ السكربت كامل</span></button>'+
+    '<div class="wb-sc">'+html+'</div>';
+}
+function _wbRenderNames(){
+  var head='<tr><th class="wb-grp-name">'+_wbEsc(WB_NAMES.group)+'</th><th>'+WB_NAMES.cols.map(_wbEsc).join('</th><th>')+'</th></tr>';
+  var body=WB_NAMES.rows.map(function(r){
+    var cells=r.vals.map(function(v){
+      if(!v)return '<td class="wb-cell-empty">—</td>';
+      return '<td class="wb-cell" title="اضغط للنسخ" onclick="_wbCopyCell(this,'+JSON.stringify(v).replace(/"/g,'&quot;')+')">'+_wbEsc(v)+'</td>';
+    }).join('');
+    return '<tr><td class="wb-brand">'+_wbEsc(r.src)+'</td>'+cells+'</tr>';
+  }).join('');
+  return '<div class="wb-grp"><table class="wb-table"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>';
+}
+function selectWinBack(idx){
+  var list=document.getElementById('winbackList');
+  if(list){var kids=list.children;for(var i=0;i<kids.length;i++)kids[i].classList.toggle('active',i===idx);}
+  var d=document.getElementById('winbackDetail');if(!d)return;
+  var it=WB_ITEMS[idx];
+  var head='<div class="wb-dhead">'+_wbEsc(it.title)+(it.kind==='names'?' <span>· اضغط أي اسم لنسخه</span>':'')+'</div>';
+  d.innerHTML=head+(it.kind==='script'?_wbRenderScript(it.data):_wbRenderNames());
+}
+function loadWinBack(){
+  var list=document.getElementById('winbackList');if(!list)return;
+  if(!list.getAttribute('data-built')){
+    list.innerHTML=WB_ITEMS.map(function(it,i){
+      return '<button type="button" class="wb-item'+(i===0?' active':'')+'" onclick="selectWinBack('+i+')">'+
+        '<span class="wb-item-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+it.icon+'</svg></span>'+
+        '<span class="wb-item-tx"><span class="wb-item-tt">'+_wbEsc(it.title)+'</span><span class="wb-item-sb">'+_wbEsc(it.sub)+'</span></span>'+
+      '</button>';
+    }).join('');
+    list.setAttribute('data-built','1');
+    selectWinBack(0);
+  }
 }
 
 // ── CSV ──
