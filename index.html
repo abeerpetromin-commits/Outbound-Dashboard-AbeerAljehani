@@ -1962,7 +1962,7 @@ body[data-brand="dir"]::before{box-shadow:0 1px 16px 0 rgba(194,69,110,.45)}
 .perm-header-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px 16px;text-align:center;max-width:900px;margin:6px auto 12px}
 .perm-title-pill{display:inline-block;background:var(--red-bg);color:var(--red);border:1px solid rgba(209,26,62,.25);border-radius:12px;padding:9px 22px;font-weight:800;font-size:19px;font-family:var(--font-display)}
 /* ── Salesforce rotation schedule ── */
-.sf-alertbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#fff8ec,#fef3df);border:1px solid #efdfbe;border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.sf-alertbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg,#fff8ec,#fef3df);border:1px solid #efdfbe;border-radius:13px;padding:9px 13px;margin:0 0 11px;font-size:12px}
 .sf-alert-left{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:#8a6d1f}
 .sf-alert-left svg{color:#c79415;flex:0 0 auto}
 .sf-select{font-family:inherit;font-weight:700;font-size:13px;color:var(--text);background:var(--surface);border:1px solid #e4d7c2;border-radius:11px;padding:8px 14px;cursor:pointer;min-width:150px}
@@ -2010,35 +2010,39 @@ html[data-theme="dark"] .sf-table td.sf-col-today{background:#231f16}
 html[data-theme="dark"] .sf-table td.sf-live{background:#12331f}
 @media(max-width:620px){.sf-alert-left{flex:1 1 100%}.sf-now-brands{margin-inline-start:0}}
 /* ── Daily Rotation: today alert card ── */
-.sf-today-card{background:var(--surface);border:1px solid var(--border);border-top:4px solid #16a34a;border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:16px;direction:rtl;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif}
-.sf-today-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-.sf-today-date{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.sf-today-lbl{font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:#16a34a;padding:4px 11px;border-radius:999px}
-.sf-today-d{font-size:15px;font-weight:800;color:var(--text)}
-.sf-today-wk{font-size:12px;font-weight:700;color:var(--text3);background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px 10px}
-.sf-leave{font-size:12.5px;font-weight:700;color:#b45309;background:#fff5e6;border:1px solid #f0d9ad;border-radius:999px;padding:5px 12px}
-.sf-youline{font-size:13.5px;font-weight:700;color:var(--text2);background:var(--surface2);border:1px dashed var(--border);border-radius:11px;padding:9px 14px;margin-bottom:12px}
+.sf-today-card{background:var(--surface);border:1px solid var(--border);border-top:3px solid #16a34a;border-radius:13px;padding:11px 13px;box-shadow:var(--shadow);margin-bottom:12px;direction:rtl;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif}
+.sf-today-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.sf-today-date{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sf-today-lbl{font-size:9.5px;font-weight:800;letter-spacing:.05em;color:#fff;background:#16a34a;padding:3px 9px;border-radius:999px}
+.sf-today-d{font-size:12.5px;font-weight:800;color:var(--text)}
+.sf-today-wk{font-size:10px;font-weight:700;color:var(--text3);background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:2px 8px}
+.sf-leave{font-size:10.5px;font-weight:700;color:#b45309;background:#fff5e6;border:1px solid #f0d9ad;border-radius:999px;padding:3px 9px}
+.sf-youline{font-size:11px;font-weight:700;color:var(--text2);background:var(--surface2);border:1px dashed var(--border);border-radius:9px;padding:6px 11px;margin-bottom:9px}
 .sf-youline.hit{color:#0b7a3b;background:#e9f8ef;border:1px solid #bfe8cf}
 .sf-youline b{color:inherit;font-weight:900}
-.sf-acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px}
-.sf-act{border:1px solid var(--border);border-right:4px solid var(--ac,var(--st));border-radius:12px;padding:11px 13px;background:var(--surface)}
+.sf-acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.sf-act{border:1px solid var(--border);border-right:3px solid var(--ac,var(--st));border-radius:10px;padding:8px 10px;background:var(--surface)}
 .sf-act.mine{background:#e9f8ef;border-color:#bfe8cf;border-right-color:#16a34a}
-.sf-act-n{font-size:12px;font-weight:800;color:var(--text);line-height:1.5;margin-bottom:8px}
-.sf-act-ags{display:flex;flex-wrap:wrap;gap:6px}
-.sf-ag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--text2);background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.sf-act-n{font-size:10.5px;font-weight:800;color:var(--text);line-height:1.4;margin-bottom:6px}
+.sf-act-ags{display:flex;flex-wrap:wrap;gap:5px}
+.sf-ag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--text2);background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px 9px;white-space:nowrap}
 .sf-ag.me{color:#0b7a3b;background:#e9f8ef;border-color:#bfe8cf;font-weight:900}
 .sf-ag.sm{font-size:11px;padding:3px 9px}
 .sf-ag.leave{color:#b45309;background:#fff5e6;border-color:#f0d9ad}
 /* ── Daily Rotation: full table ── */
-.sf-table-h{font-weight:800;font-size:13px;color:var(--text2);margin:6px 2px 10px;direction:rtl}
-.sf-table.rot{min-width:820px;font-size:11px;table-layout:fixed}
-.sf-table.rot th,.sf-table.rot td{text-align:center;vertical-align:middle;padding:7px 8px}
-.sf-table.rot .sf-fix{width:88px}
-.sf-table.rot .sf-fix-sm{width:62px}
-.sf-table.rot thead th{font-size:9.5px;font-weight:800;letter-spacing:.01em;white-space:normal;line-height:1.35;vertical-align:middle;word-break:break-word}
-.sf-table.rot thead th.sf-acth{border-top:3px solid var(--ac);width:118px;padding-top:7px}
-.sf-table.rot .sf-dcell{font-weight:800;color:var(--text);white-space:nowrap;font-size:10.5px}
-.sf-table.rot .sf-ag.sm{font-size:10.5px;padding:3px 8px}
+.sf-table-h{font-weight:800;font-size:12.5px;color:var(--text2);margin:6px 2px 9px;direction:rtl}
+.sf-weekfilter{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px;direction:rtl}
+.sf-wk{font-family:inherit;font-weight:700;font-size:11px;color:var(--text2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 13px;cursor:pointer;transition:.15s}
+.sf-wk:hover{background:var(--surface2)}
+.sf-wk.on{background:#16a34a;border-color:#16a34a;color:#fff;font-weight:800}
+.sf-table.rot{min-width:720px;font-size:10px;table-layout:fixed}
+.sf-table.rot th,.sf-table.rot td{text-align:center;vertical-align:middle;padding:5px 6px}
+.sf-table.rot .sf-fix{width:78px}
+.sf-table.rot .sf-fix-sm{width:54px}
+.sf-table.rot thead th{font-size:8.5px;font-weight:800;letter-spacing:0;white-space:normal;line-height:1.3;vertical-align:middle;word-break:break-word}
+.sf-table.rot thead th.sf-acth{border-top:3px solid var(--ac);width:104px;padding-top:6px}
+.sf-table.rot .sf-dcell{font-weight:800;color:var(--text);white-space:nowrap;font-size:9.5px}
+.sf-table.rot .sf-ag.sm{font-size:9.5px;padding:2px 7px}
 .sf-table.rot .sf-wkcell{color:var(--text3);font-weight:700;white-space:nowrap}
 .sf-table.rot tr.sf-row-today td{background:#eafaf0}
 .sf-table.rot tr.sf-row-today .sf-dcell{color:#0b7a3b}
@@ -2627,8 +2631,8 @@ html[data-theme="dark"] .bk-cell{color:var(--text2)}
         Team
       </div>
       <div class="nav-item nav-sf" onclick="show('salesforce',this)">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.3-8.8A6 6 0 0 0 4.9 12 3.5 3.5 0 0 0 6 19z"/></svg>
-        Salesforce
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg>
+        Daily Rotation
       </div>
       <div class="nav-item nav-offers" onclick="show('offers',this)">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
@@ -4365,7 +4369,7 @@ function showTeam(navEl,sub){
 }
 
 // ── SALESFORCE ROTATION (live gid 2110701492) ──
-var SF_GID='2110701492',_SF=null,_sfTick=null,_sfDayKeyNow='';
+var SF_GID='2110701492',_SF=null,_sfTick=null,_sfDayKeyNow='',_sfWeek=null;
 function _sfNowParts(){
   var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
   return {y:+p.year,m:+p.month,d:+p.day};
@@ -4406,6 +4410,15 @@ function _sfTodayRow(){
   _SF.days.forEach(function(d){if(d.key===tk)exact=d;if(d.key>tk&&(!next||d.key<next.key))next=d;});
   return {row:exact||next,isToday:!!exact};
 }
+function _sfWeeks(){var seen=[],set={};if(_SF)_SF.days.forEach(function(d){var w=(d.week||'').trim();if(w&&!set[w]){set[w]=1;seen.push(w);}});return seen;}
+function _sfDefaultWeek(){var t=_sfTodayRow();if(t&&t.row&&(t.row.week||'').trim())return t.row.week.trim();var ws=_sfWeeks();return ws.length?ws[0]:'__all';}
+function _sfWeekBar(){
+  var ws=_sfWeeks();if(ws.length<2)return '';
+  var btns='<button type="button" class="sf-wk'+(_sfWeek==='__all'?' on':'')+'" onclick="_sfSetWeek(\'__all\')">الكل</button>';
+  btns+=ws.map(function(w){return '<button type="button" class="sf-wk'+(_sfWeek===w?' on':'')+'" onclick="_sfSetWeek('+JSON.stringify(w).replace(/"/g,'&quot;')+')">'+_annEsc(w)+'</button>';}).join('');
+  return '<div class="sf-weekfilter">'+btns+'</div>';
+}
+function _sfSetWeek(w){_sfWeek=w;_sfRender();}
 function _sfActAccent(name){name=(name||'').toLowerCase();
   if(/baic|takata/.test(name))return 'var(--baic)';
   if(/recall|win\s*back/.test(name))return 'var(--st)';
@@ -4437,7 +4450,9 @@ function _sfNowBanner(){
 function _sfTable(){
   var t=_sfTodayRow();var tkey=(t&&t.isToday&&t.row)?t.row.key:-1;var me=_sfWho();
   var head='<tr><th class="sf-fix">Date</th><th class="sf-fix sf-fix-sm">Day</th><th class="sf-fix sf-fix-sm">Week</th>'+_SF.acts.map(function(a){return '<th class="sf-acth" style="--ac:'+_sfActAccent(a.name)+'">'+_annEsc(a.disp)+'</th>';}).join('')+'</tr>';
-  var body=_SF.days.map(function(d){
+  var rows=_SF.days.filter(function(d){return (!_sfWeek||_sfWeek==='__all')?true:((d.week||'').trim()===_sfWeek);});
+  if(!rows.length)rows=_SF.days;
+  var body=rows.map(function(d){
     var cells=d.cells.map(function(v){var names=_sfSplitNames(v);
       return '<td>'+(names.length?names.map(function(n){return '<span class="sf-ag sm'+(me&&_sfSame(n,me)?' me':'')+'">'+_annEsc(n)+'</span>';}).join(' '):'<span class="sf-ag-empty">—</span>')+'</td>';
     }).join('');
@@ -4455,7 +4470,8 @@ function _sfSaveWho(){var sel=document.getElementById('sfWho');try{localStorage.
 function _sfRender(){
   var body=document.getElementById('sfBody');if(!body||!_SF)return;
   if(!_SF.days.length){body.innerHTML='<div class="grid-empty">لا توجد بيانات</div>';_sfNowBanner();return;}
-  body.innerHTML='<div class="sf-table-h">📅 جدول التوزيع الكامل</div>'+_sfTable();
+  if(_sfWeek==null)_sfWeek=_sfDefaultWeek();
+  body.innerHTML='<div class="sf-table-h">📅 جدول التوزيع'+((_sfWeek&&_sfWeek!=='__all')?' · '+_annEsc(_sfWeek):' الكامل')+'</div>'+_sfWeekBar()+_sfTable();
   _sfNowBanner();
 }
 function _sfNotifOn(){try{return localStorage.getItem('sfNotif')==='1'&&('Notification'in window)&&Notification.permission==='granted';}catch(e){return false;}}
@@ -5286,6 +5302,7 @@ function _todayRender(){
 }
 function _renderGlobalTarget(){
   var el=document.getElementById('globalTarget');if(!el)return;
+  el.style.display='none';el.innerHTML='';return; /* target widget removed per request */
   if(!_BOOK.length){el.style.display='none';return;}
   var allOb=0;_BOOK.forEach(function(x){allOb+=(x.bk[BK_TARGET_BRAND]||0);});
   var pct=BK_TARGET_VAL?Math.min(100,Math.round(allOb/BK_TARGET_VAL*100)):0;
