@@ -2507,6 +2507,16 @@ body[data-brand="esc"]::before{box-shadow:0 1px 16px 0 rgba(217,83,79,.45)}
 .wb-sc-label.num{border-right-color:var(--st)}
 .wb-sc-num{flex:none;width:23px;height:23px;border-radius:7px;background:var(--st);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .wb-sc-text{padding:14px 18px;font-size:13.5px;line-height:2.05;color:var(--text2);white-space:pre-line}
+/* WhatsApp bilingual script (simple, compact) */
+.wa-wrap{display:flex;flex-direction:column;gap:9px;font-family:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif}
+.wa-row{background:#fff;border:1px solid #e7e4dd;border-radius:11px;padding:10px 13px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.wa-row.q{background:#f7f5f1;border-right:3px solid #25D366}
+.wa-ar{direction:rtl;text-align:right;font-size:13px;line-height:1.85;color:var(--text);white-space:pre-line}
+.wa-row.q .wa-ar{font-weight:800}
+.wa-en{text-align:left;font-size:11.5px;line-height:1.65;color:var(--text3);white-space:pre-line;margin-top:5px;padding-top:5px;border-top:1px dashed var(--border)}
+.wa-row.q .wa-en{color:var(--text2);font-weight:700}
+html[data-theme="dark"] .wa-row{background:var(--surface)}
+html[data-theme="dark"] .wa-row.q{background:var(--surface2)}
 .wb-copyall{display:inline-flex;align-items:center;gap:7px;margin-bottom:14px;background:#faf9f6;border:1px solid #e7e4dd;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;font-family:'Inter',sans-serif;transition:.15s}
 .wb-copyall:hover{background:#f4f1ea}
 .wb-copyall.done{background:#eef6f0;color:#2e7d52;border-color:#bfe3cd}
@@ -3252,12 +3262,27 @@ html[data-theme="dark"] .bk-cell{color:var(--text2)}
         <div class="ref-card-body"><div class="ref-card-title">Call Scripts</div><div class="ref-card-count">6 scripts</div></div>
         <svg class="ref-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
       </div>
+      <div class="ref-card brand-st" onclick="openRef('whatsapp-script-stellantis','stellantis','Whatsapp Script')">
+        <div class="ref-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <div class="ref-card-body"><div class="ref-card-title">Whatsapp Script</div><div class="ref-card-count">Recall · عربي / English · Live</div></div>
+        <svg class="ref-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+      </div>
       <div class="ref-card brand-st" onclick="openRef('body-paint','stellantis','Body & Paint')">
         <div class="ref-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
         <div class="ref-card-body"><div class="ref-card-title">Body & Paint</div><div class="ref-card-count">6 centers</div></div>
         <svg class="ref-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
       </div>
     </div>
+  </div>
+
+  <!-- STELLANTIS WHATSAPP SCRIPT (live gid 1056738364) -->
+  <div id="tab-whatsapp-script-stellantis" class="tab-panel">
+    <div class="page-header"><div>
+      <div class="page-eyebrow" style="color:var(--st-muted)">Stellantis · Script</div>
+      <div class="page-title stellantis">Whatsapp Script</div>
+      <div class="page-sub" style="margin-top:4px">سكربت واتساب للريكول · عربي / English</div>
+    </div></div>
+    <div style="max-width:880px;margin:0 auto"><div id="waScriptBody"><div class="grid-empty">Loading…</div></div></div>
   </div>
 
   <!-- MENU nissan -->
@@ -4310,6 +4335,7 @@ function runLoader(id){
   if(id==='sms-nissan')loadNissanSms();
   if(id==='sms-baic')loadBaicSms();
   if(id==='script-stellantis')loadCallScript('st');
+  if(id==='whatsapp-script-stellantis')loadWaScript();
   if(id==='script-nissan')loadCallScript('ni');
   if(id==='script-baic')loadCallScript('baic');
   if(id==='whatsapp-nissan')loadD1Script('ni');
@@ -4647,6 +4673,29 @@ var WB_ITEMS=[
   {id:'ni',title:'سكربت العملاء غير المهتمين',sub:'معالجة الاعتراضات',icon:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',kind:'script',data:WB_SCRIPT_NOTINT},
   {id:'bk',title:'أسماء الحجز Booking Names',sub:'Call Center · Whatsapp',icon:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="22"/>',kind:'names'}
 ];
+var WA_SCRIPT_GID='1056738364';
+async function loadWaScript(){
+  var host=document.getElementById('waScriptBody');if(!host)return;
+  host.innerHTML='<div class="grid-empty">Loading…</div>';
+  try{var rows=await fetchSheet(WA_SCRIPT_GID);host.innerHTML=_wbRenderWA(rows);}
+  catch(e){host.innerHTML='<div class="grid-empty">تعذّر التحميل</div>';console.warn('wascript',e);}
+}
+function _wbRenderWA(rows){
+  rows=(rows||[]).map(function(r){return r||[];}).filter(function(r){return (r[0]||'').trim()||(r[1]||'').trim();});
+  if(!rows.length)return '<div class="grid-empty">لا يوجد سكربت</div>';
+  if(/^(arabic|عرب)/i.test((rows[0][0]||'').trim())&&/^(english|انج|إنج)/i.test((rows[0][1]||'').trim()))rows=rows.slice(1);
+  var fullParts=[];
+  var html=rows.map(function(r){
+    var ar=(r[0]||'').trim(),en=(r[1]||'').trim();
+    fullParts.push([ar,en].filter(Boolean).join('\n'));
+    var isQ=/\d+\.\s*customer|customer\s*[:：]|العميل\s*[:：]/i.test(ar+' '+en);
+    var arH=ar?'<div class="wa-ar">'+_wbEsc(ar)+'</div>':'';
+    var enH=en?'<div class="wa-en" dir="ltr">'+_wbEsc(en)+'</div>':'';
+    return '<div class="wa-row'+(isQ?' q':'')+'">'+arH+enH+'</div>';
+  }).join('');
+  return '<button type="button" class="wb-copyall" onclick="_wbCopyAll(this,'+JSON.stringify(fullParts.join('\n\n')).replace(/"/g,'&quot;')+')">📋<span>نسخ السكربت كامل</span></button>'+
+    '<div class="wa-wrap">'+html+'</div>';
+}
 function _wbEsc(s){return (s==null?'':''+s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function _wbCopyCell(el,txt){try{navigator.clipboard.writeText(txt);}catch(e){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e2){}}el.classList.add('copied');setTimeout(function(){el.classList.remove('copied');},850);}
 function _wbCopyAll(btn,txt){try{navigator.clipboard.writeText(txt);}catch(e){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e2){}}btn.classList.add('done');var o=btn.querySelector('span');var t=o?o.textContent:'';if(o)o.textContent='تم النسخ ✓';setTimeout(function(){btn.classList.remove('done');if(o)o.textContent=t;},1200);}
@@ -4685,7 +4734,12 @@ function selectWinBack(idx){
   if(list){var kids=list.children;for(var i=0;i<kids.length;i++)kids[i].classList.toggle('active',i===idx);}
   var d=document.getElementById('winbackDetail');if(!d)return;
   var it=WB_ITEMS[idx];
-  var head='<div class="wb-dhead">'+_wbEsc(it.title)+(it.kind==='names'?' <span>· اضغط أي اسم لنسخه</span>':'')+'</div>';
+  var head='<div class="wb-dhead">'+_wbEsc(it.title)+(it.kind==='names'?' <span>· اضغط أي اسم لنسخه</span>':(it.kind==='live'?' <span>· عربي / English</span>':''))+'</div>';
+  if(it.kind==='live'){
+    d.innerHTML=head+'<div class="grid-empty">Loading…</div>';
+    fetchSheet(it.gid).then(function(rows){d.innerHTML=head+_wbRenderWA(rows);}).catch(function(e){d.innerHTML=head+'<div class="grid-empty">تعذّر التحميل</div>';console.warn('wa',e);});
+    return;
+  }
   d.innerHTML=head+(it.kind==='script'?_wbRenderScript(it.data):_wbRenderNames());
 }
 function loadWinBack(){
@@ -4729,7 +4783,11 @@ async function fetchProgressSheet(){
   const d=JSON.parse(txt);
   return d.rows||[];
 }
+/* ── Google Apps Script bridge (reads sheets server-side with company account; sheets stay private) ── */
+function _isGAS(){return typeof google!=='undefined'&&google.script&&google.script.run;}
+function _gasCsv(fn,args){return new Promise(function(res,rej){var r=google.script.run.withSuccessHandler(function(t){try{res(csv(t||''));}catch(e){rej(e);}}).withFailureHandler(function(e){rej(e&&e.message?e:new Error('GAS '+fn));});r[fn].apply(r,args);});}
 async function fetchSheet(gid){
+  if(_isGAS())return _gasCsv('getCsv',[SHEET,String(gid)]);
   const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/export?format=csv&gid=${gid}&t=${Date.now()}`);
   if(!r.ok)throw new Error(r.status);
   return csv(await r.text());
@@ -4737,6 +4795,7 @@ async function fetchSheet(gid){
 /* BAIC Reference (separate spreadsheet) */
 const BAIC_REF_SHEET='1FQaNEkC-gKFIJLT5hBE9qzBL7pXf_m5Aot35h622hR4';
 async function fetchSheetFrom(sheetId,gid){
+  if(_isGAS())return _gasCsv('getCsv',[sheetId,String(gid)]);
   const r=await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}&t=${Date.now()}`);
   if(!r.ok)throw new Error(r.status);
   return csv(await r.text());
@@ -7438,7 +7497,7 @@ async function loadBaicIns(){
     if(st){st.innerHTML='<span class="live-dot"></span>Cached';st.style.background='var(--amber-bg)';st.style.color='var(--amber)';}
   }
 }
-async function fetchSheetByName(sheetId,name){var url="https://docs.google.com/spreadsheets/d/"+sheetId+"/gviz/tq?tqx=out:csv&sheet="+encodeURIComponent(name)+"&t="+Date.now();var r=await fetch(url);if(!r.ok)throw new Error(r.status);return csv(await r.text());}
+async function fetchSheetByName(sheetId,name){if(_isGAS())return _gasCsv('getCsvByName',[sheetId,name]);var url="https://docs.google.com/spreadsheets/d/"+sheetId+"/gviz/tq?tqx=out:csv&sheet="+encodeURIComponent(name)+"&t="+Date.now();var r=await fetch(url);if(!r.ok)throw new Error(r.status);return csv(await r.text());}
 async function loadNissanRef(){
   var st=document.getElementById('nissanRefStatus');
   if(st)st.innerHTML='<span class="live-dot"></span>Updating...';
