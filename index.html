@@ -4680,20 +4680,42 @@ async function loadWaScript(){
   try{var rows=await fetchSheet(WA_SCRIPT_GID);host.innerHTML=_wbRenderWA(rows);}
   catch(e){host.innerHTML='<div class="grid-empty">تعذّر التحميل</div>';console.warn('wascript',e);}
 }
+function _waIsQ(l){return /^\s*\d+\s*[\.\-)]/.test(l)||/العميل\s*[:：]|customer\s*[:：]/i.test(l);}
 function _wbRenderWA(rows){
   rows=(rows||[]).map(function(r){return r||[];}).filter(function(r){return (r[0]||'').trim()||(r[1]||'').trim();});
   if(!rows.length)return '<div class="grid-empty">لا يوجد سكربت</div>';
-  if(/^(arabic|عرب)/i.test((rows[0][0]||'').trim())&&/^(english|انج|إنج)/i.test((rows[0][1]||'').trim()))rows=rows.slice(1);
-  var fullParts=[];
-  var html=rows.map(function(r){
-    var ar=(r[0]||'').trim(),en=(r[1]||'').trim();
-    fullParts.push([ar,en].filter(Boolean).join('\n'));
-    var isQ=/\d+\.\s*customer|customer\s*[:：]|العميل\s*[:：]/i.test(ar+' '+en);
-    var arH=ar?'<div class="wa-ar">'+_wbEsc(ar)+'</div>':'';
-    var enH=en?'<div class="wa-en" dir="ltr">'+_wbEsc(en)+'</div>':'';
-    return '<div class="wa-row'+(isQ?' q':'')+'">'+arH+enH+'</div>';
-  }).join('');
-  return '<button type="button" class="wb-copyall" onclick="_wbCopyAll(this,'+JSON.stringify(fullParts.join('\n\n')).replace(/"/g,'&quot;')+')">📋<span>نسخ السكربت كامل</span></button>'+
+  if(/^(arabic|عرب|العرب|اللغة|النص)/i.test((rows[0][0]||'').trim())&&/^(english|انج|إنج|الانج|الإنج)/i.test((rows[0][1]||'').trim()))rows=rows.slice(1);
+  var hasEN=rows.filter(function(r){return (r[1]||'').trim();}).length>=2;
+  var full,html;
+  if(hasEN){
+    /* two columns: Arabic + English per row */
+    var fp=[];
+    html=rows.map(function(r){
+      var ar=(r[0]||'').trim(),en=(r[1]||'').trim();fp.push([ar,en].filter(Boolean).join('\n'));
+      var isQ=_waIsQ(ar+' '+en);
+      return '<div class="wa-row'+(isQ?' q':'')+'">'+(ar?'<div class="wa-ar">'+_wbEsc(ar)+'</div>':'')+(en?'<div class="wa-en" dir="ltr">'+_wbEsc(en)+'</div>':'')+'</div>';
+    }).join('');
+    full=fp.join('\n\n');
+  }else{
+    /* single column: split the cell(s) into lines → Q / answer blocks */
+    var lines=[];
+    rows.forEach(function(r){((r[0]||'')+(r[1]?' '+r[1]:'')).split(/\n/).forEach(function(l){lines.push(l.replace(/\s+$/,'').replace(/^\s+/,''));});});
+    while(lines.length&&(lines[0]===''||/^(a|b|script|سكربت|arabic|english|عربي|انجليزي|إنجليزي)$/i.test(lines[0].trim())))lines.shift();
+    var blocks=[],cur=null;
+    lines.forEach(function(l){
+      if(l==='')return;
+      if(_waIsQ(l)){cur={q:l,body:[]};blocks.push(cur);}
+      else{if(!cur){cur={q:'',body:[]};blocks.push(cur);}cur.body.push(l);}
+    });
+    html=blocks.map(function(b){
+      var out='';
+      if(b.q)out+='<div class="wa-row q"><div class="wa-ar">'+_wbEsc(b.q)+'</div></div>';
+      if(b.body.length)out+='<div class="wa-row"><div class="wa-ar">'+_wbEsc(b.body.join('\n'))+'</div></div>';
+      return out;
+    }).join('');
+    full=lines.filter(Boolean).join('\n');
+  }
+  return '<button type="button" class="wb-copyall" onclick="_wbCopyAll(this,'+JSON.stringify(full).replace(/"/g,'&quot;')+')">📋<span>نسخ السكربت كامل</span></button>'+
     '<div class="wa-wrap">'+html+'</div>';
 }
 function _wbEsc(s){return (s==null?'':''+s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
